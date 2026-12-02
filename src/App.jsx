@@ -526,9 +526,9 @@
 // }
 
 // export default App;
-// *====================================================================
+// *========================Queueing a Series of State Updates=================================
 import { useState } from "react";
-export function App() {
+ function App() {
   const [name, setName] = useState("Saeed");
   const [age, setAge] = useState(37);
 
@@ -547,4 +547,6 @@ export function App() {
       </button>
     </div>
   );
-}
+ }
+
+ export default App
