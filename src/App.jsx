@@ -347,130 +347,204 @@
 // }
 
 // * ===================Weather-App=======================
+// import { useState } from "react";
+// import "./App.css";
+// import Modal from "./components/Modal/Modal";
+// import React from "react";
+
+// function App() {
+//   const [city, setCity] = useState("");
+//   const [cityTempData, setCityTempData] = useState({});
+//   const [noCity, setNoCity] = useState(false);
+
+//   const cities = [
+//     { name: "تبریز", temperature: "25", desc: "تقریبا ابری - احتمال بارش" },
+//     {
+//       name: "تهران",
+//       temperature: "18",
+//       desc: "تقریبا آفتابی - احتمال وزش باد",
+//     },
+//     { name: "شیروان", temperature: "11", desc: "نیمه آفتابی - رگبار پراکنده" },
+//     {
+//       name: "لاس وگاس",
+//       temperature: "19",
+//       desc: "کاملا صاف - احتمال برف و کولاک",
+//     },
+//   ];
+//   const showTempHandler = () => {
+//     const cityTemp = cities.find((item) => item.name === city);
+//     if (cityTemp) {
+//       setCityTempData(cityTemp);
+//       setNoCity(false);
+//     } else {
+//       setCityTempData(null);
+//       setNoCity(true);
+//     }
+//   };
+
+//   return (
+//     <>
+//       <article id="weather-card">
+//         <header className="" id="weather-card.header">
+//           <div id="city-name">ایران، {cityTempData?.name}</div>
+//           <div className="temp-parent">
+//             <span id="symbol"> C </span>
+//             <span id="temperature"> {cityTempData?.temperature} </span>
+//           </div>
+//           <div id="desc">{cityTempData?.desc}</div>
+//           <div id="search-field">
+//             <input
+//               value={city}
+//               type="text"
+//               placeholder="نام شهر خود را جستجو کنید ..."
+//               id="search-input"
+//               className="w-full h-10 bg-white"
+//               onChange={(event) => setCity(event.target.value)}
+//             />
+//             <button
+//               id="search-btn"
+//               className="pointer"
+//               onClick={showTempHandler}
+//             >
+//               جستجو
+//             </button>
+//           </div>
+//         </header>
+//         <main>
+//           <div id="in-hours">
+//             <article className="hourly-card">
+//               <p className="hour">16:00</p>
+//               <img src="./public/images/sunny.png" />
+//               <p className="hour-temp">27C</p>
+//             </article>
+//             <article className="hourly-card">
+//               <p className="hour">16:00</p>
+//               <img src="./public/images/rainy.png" />
+//               <p className="hour-temp">27C</p>
+//             </article>
+//             <article className="hourly-card">
+//               <p className="hour">16:00</p>
+//               <img src="./public/images/sunny.png" />
+//               <p className="hour-temp">27C</p>
+//             </article>
+//             <article className="hourly-card">
+//               <p className="hour">16:00</p>
+//               <img src="./public/images/sunny.png" />
+//               <p className="hour-temp">27C</p>
+//             </article>
+//           </div>
+//         </main>
+//         <footer id="daily-section">
+//           <article className="daily-card">
+//             <p className="daily-date">07/12</p>
+//             <p className="dayly-day">TUE</p>
+//             <img src="./public/images/rainy.png" alt="Weather" />
+//             <p className="daily-temp">32C</p>
+//           </article>
+//           <article className="daily-card">
+//             <p className="daily-date">07/12</p>
+//             <p className="dayly-day">TUE</p>
+//             <img src="./public/images/rainy.png" alt="Weather" />
+//             <p className="daily-temp">32C</p>
+//           </article>
+//           <article className="daily-card">
+//             <p className="daily-date">07/12</p>
+//             <p className="dayly-day">TUE</p>
+//             <img src="./public/images/rainy.png" alt="Weather" />
+//             <p className="daily-temp">32C</p>
+//           </article>
+//           <article className="daily-card">
+//             <p className="daily-date">07/12</p>
+//             <p className="dayly-day">TUE</p>
+//             <img src="./public/images/rainy.png" alt="Weather" />
+//             <p className="daily-temp">32C</p>
+//           </article>
+//         </footer>
+//       </article>
+//       {noCity && (
+//         <Modal
+//           onClose={() => {
+//             setNoCity(false);
+//             setCity("");
+//           }}
+//         />
+//       )}
+//     </>
+//   );
+// }
+
+// export default App;
+// * ===================== useState Hook ===================
+// import { useState } from "react";
+
+// function App() {
+//   const [isModalOpen, setIsModalOpen] = useState(false);
+
+//   function handleOpenModal() {
+//     setIsModalOpen(true);
+//   }
+
+//   function handleCloseModal() {
+//     setIsModalOpen(false);
+//   }
+
+//   return (
+//     <main className="p-6">
+//       <h1 className="mb-5 text-2xl font-bold">
+//         Vehicle Management
+//       </h1>
+
+//       <button
+//         onClick={handleOpenModal}
+//         className="rounded-lg bg-blue-600 px-4 py-2 text-white"
+//       >
+//         Add Vehicle
+//       </button>
+
+//       {isModalOpen && (
+//         <div className="fixed inset-0 flex items-center justify-center bg-black/50">
+//           <div className="w-full max-w-md rounded-xl bg-white p-6">
+//             <h2 className="mb-4 text-xl font-bold">
+//               Add New Vehicle
+//             </h2>
+
+//             <p className="mb-5 text-gray-600">
+//               Enter the vehicle information.
+//             </p>
+
+//             <button
+//               onClick={handleCloseModal}
+//               className="rounded-lg bg-gray-200 px-4 py-2"
+//             >
+//               Close
+//             </button>
+//           </div>
+//         </div>
+//       )}
+//     </main>
+//   );
+// }
+
+// export default App;
+// *====================================================================
 import { useState } from "react";
-import "./App.css";
-import Modal from "./components/Modal/Modal";
-import React from "react";
+export function App() {
+  const [name, setName] = useState("Saeed");
+  const [age, setAge] = useState(37);
 
-function App() {
-  const [city, setCity] = useState("");
-  const [cityTempData, setCityTempData] = useState({});
-  const [noCity, setNoCity] = useState(false);
-
-  const cities = [
-    { name: "تبریز", temperature: "25", desc: "تقریبا ابری - احتمال بارش" },
-    {
-      name: "تهران",
-      temperature: "18",
-      desc: "تقریبا آفتابی - احتمال وزش باد",
-    },
-    { name: "شیروان", temperature: "11", desc: "نیمه آفتابی - رگبار پراکنده" },
-    {
-      name: "لاس وگاس",
-      temperature: "19",
-      desc: "کاملا صاف - احتمال برف و کولاک",
-    },
-  ];
-  const showTempHandler = () => {
-    const cityTemp = cities.find((item) => item.name === city);
-    if (cityTemp) {
-      setCityTempData(cityTemp);
-      setNoCity(false);
-    } else {
-      setCityTempData(null);
-      setNoCity(true);
-    }
-  };
+  function handleClick() {
+    setName("Ali");
+    setAge(25);
+  }
 
   return (
-    <>
-      <article id="weather-card">
-        <header className="" id="weather-card.header">
-          <div id="city-name">ایران، {cityTempData?.name}</div>
-          <div className="temp-parent">
-            <span id="symbol"> C </span>
-            <span id="temperature"> {cityTempData?.temperature} </span>
-          </div>
-          <div id="desc">{cityTempData?.desc}</div>
-          <div id="search-field">
-            <input
-              value={city}
-              type="text"
-              placeholder="نام شهر خود را جستجو کنید ..."
-              id="search-input"
-              className="w-full h-10 bg-white"
-              onChange={(event) => setCity(event.target.value)}
-            />
-            <button
-              id="search-btn"
-              className="pointer"
-              onClick={showTempHandler}
-            >
-              جستجو
-            </button>
-          </div>
-        </header>
-        <main>
-          <div id="in-hours">
-            <article className="hourly-card">
-              <p className="hour">16:00</p>
-              <img src="./public/images/sunny.png" />
-              <p className="hour-temp">27C</p>
-            </article>
-            <article className="hourly-card">
-              <p className="hour">16:00</p>
-              <img src="./public/images/rainy.png" />
-              <p className="hour-temp">27C</p>
-            </article>
-            <article className="hourly-card">
-              <p className="hour">16:00</p>
-              <img src="./public/images/sunny.png" />
-              <p className="hour-temp">27C</p>
-            </article>
-            <article className="hourly-card">
-              <p className="hour">16:00</p>
-              <img src="./public/images/sunny.png" />
-              <p className="hour-temp">27C</p>
-            </article>
-          </div>
-        </main>
-        <footer id="daily-section">
-          <article className="daily-card">
-            <p className="daily-date">07/12</p>
-            <p className="dayly-day">TUE</p>
-            <img src="./public/images/rainy.png" alt="Weather" />
-            <p className="daily-temp">32C</p>
-          </article>
-          <article className="daily-card">
-            <p className="daily-date">07/12</p>
-            <p className="dayly-day">TUE</p>
-            <img src="./public/images/rainy.png" alt="Weather" />
-            <p className="daily-temp">32C</p>
-          </article>
-          <article className="daily-card">
-            <p className="daily-date">07/12</p>
-            <p className="dayly-day">TUE</p>
-            <img src="./public/images/rainy.png" alt="Weather" />
-            <p className="daily-temp">32C</p>
-          </article>
-          <article className="daily-card">
-            <p className="daily-date">07/12</p>
-            <p className="dayly-day">TUE</p>
-            <img src="./public/images/rainy.png" alt="Weather" />
-            <p className="daily-temp">32C</p>
-          </article>
-        </footer>
-      </article>
-      {noCity && (
-        <Modal
-          onClose={() => {
-            setNoCity(false);
-            setCity("");
-          }}
-        />
-      )}
-    </>
+    <div>
+      <p>Name: {name}</p>
+      <p>Age: {age}</p>
+
+      <button onClick={handleClick}>
+        Update Profile
+      </button>
+    </div>
   );
 }
-
-export default App;
