@@ -7,6 +7,30 @@ import { useState } from "react";
 
 function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [todos, setTodo] = useState([]);
+
+  const addTodo = (title, description, isImportant) => {
+    const newTodo = {
+      id: crypto.randomUUID(),
+      title,
+      description,
+      isImportant,
+      isCompleted: false,
+    };
+
+    setTodo([...todos, newTodo]);
+    setIsModalOpen(false);
+  };
+  const doTodo = (id) => {
+    const updatedTodo = todos.map((todo) => {
+      if (todo.id === id) {
+        todo.isCompleted = true;
+      }
+      return todo;
+    });
+    setTodo(updatedTodo);
+  };
+
   return (
     <>
       <Header />
@@ -30,7 +54,7 @@ function App() {
             <div className="dropdown">
               <input id="dd-toggle" type="checkbox" hidden />
 
-              <label className="dd-btn" for="dd-toggle">
+              <label className="dd-btn" htmlFor="dd-toggle">
                 <span>نمایش فقط</span>
                 <i className="fa-solid fa-chevron-down"></i>
               </label>
@@ -40,13 +64,13 @@ function App() {
                   <p className="text-start text-xs opacity-60">نمایش فقط</p>
                 </div>
                 <div className="py-1">
-                  <label for="dd-toggle" className="menu-item">
+                  <label htmlFor="dd-toggle" className="menu-item">
                     همه
                   </label>
-                  <label for="dd-toggle" className="menu-item">
+                  <label htmlFor="dd-toggle" className="menu-item">
                     تکمیل شده ها
                   </label>
-                  <label for="dd-toggle" className="menu-item">
+                  <label htmlFor="dd-toggle" className="menu-item">
                     در انتظار انجام
                   </label>
                 </div>
@@ -66,11 +90,12 @@ function App() {
         <section id="tasks" className="space-y-30 mt-5">
           <div className="space-y-5">
             <p className="text-sm">تسک های موجود:</p>
-            <Todo />
+            {todos.map((todo) => (
+              <Todo key={todo.id} {...todo} onDo={doTodo} />
+            ))}
           </div>
           <div className="space-y-5">
             <p className="text-sm">تسک‌های تکمیل‌شده</p>
-            <Todo />
           </div>
         </section>
       </main>
@@ -80,6 +105,7 @@ function App() {
           onClose={() => {
             setIsModalOpen(false);
           }}
+          addTodoHandler={addTodo}
         />
       )}
 

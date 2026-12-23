@@ -1,6 +1,6 @@
 import "./AddTodoModal.css";
 import { useState } from "react";
-function AddTodoModal({ onClose }) {
+function AddTodoModal({ onClose, addTodoHandler }) {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [isImportant, setIsImportant] = useState(false);
@@ -38,7 +38,7 @@ function AddTodoModal({ onClose }) {
               id="is-important"
               type="checkbox"
             />
-            <label for="is-important"> مهم </label>
+            <label htmlFor="is-important"> مهم </label>
           </div>
           <div className="info-message">
             <p className="inline-flex! items-center gap-1">
@@ -48,7 +48,12 @@ function AddTodoModal({ onClose }) {
           </div>
         </main>
         <footer className="mt-5 flex items-center justify-end text-sm pb-3">
-          <button id="create-button">ایجاد کنید</button>
+          <button
+            id="create-button"
+            onClick={() => addTodoHandler(title, description, isImportant)}
+          >
+            ایجاد کنید
+          </button>
         </footer>
       </div>
     </div>
